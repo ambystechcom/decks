@@ -43,6 +43,7 @@
       "pitch": "Cómo Dentisync y Stripe ayudan al consultorio dental a cobrar sin convertir la consulta en cobranza.",
       "description": "Dental clinics still collect with a notebook, a spreadsheet and \"I'll transfer you later\". How Dentisync uses Stripe Billing for its own subscription and Stripe Connect so each clinic collects from its patients: payment links over WhatsApp, Terminal, OXXO and SPEI, metadata as reconciliation, and the webhook as the source of truth.",
       "event": "Stripe Meetup",
+      "date": "2026-12-01",
       "speaker": "Gustavo Barrientos",
       "length": "27 min",
       "language": "Español",
