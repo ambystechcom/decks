@@ -1,0 +1,37 @@
+---
+class: tenancy
+---
+
+<Eyebrow>04 · Bajo el cofre</Eyebrow>
+
+## Multi-tenant desde el día uno
+
+<Tags>
+  <Tag>.NET</Tag>
+  <Tag>Azure App Service</Tag>
+  <Tag>Cosmos DB</Tag>
+  <Tag>Angular</Tag>
+  <Tag>Stripe</Tag>
+</Tags>
+
+<TwoCol>
+  <Col title="Cada tenant, dos identidades">
+    - **Customer** en nuestra cuenta → Billing
+    - **Cuenta conectada** → cobrar a pacientes
+    - El mapeo vive en Cosmos y se resuelve en cada request
+  </Col>
+  <Col title="Una sola capa decide la cuenta">
+    ```csharp
+    var opts = new RequestOptions {
+        StripeAccount = tenant.ConnectedAccountId
+    };
+    await sessions.CreateAsync(args, opts);
+    ```
+  </Col>
+</TwoCol>
+
+<Callout>Si te equivocas de `Stripe-Account`, le cobras al paciente equivocado en la cuenta equivocada.</Callout>
+
+<Notes>
+- Por eso nadie arma ese header a mano: está en una sola capa.
+</Notes>

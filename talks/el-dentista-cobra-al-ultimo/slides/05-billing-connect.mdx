@@ -1,0 +1,32 @@
+---
+attrs:
+  data-stage: streams
+class: roles
+---
+
+<Eyebrow>02 · Dos flujos de dinero</Eyebrow>
+
+## Proveedor y plataforma
+
+<Compare>
+  <Col title="Dentisync → clínica · Billing">
+    - Alta self-service: clínica, admin, plan, días de demo
+    - Subscription con periodo de prueba
+    - Reintentos, portal del cliente, recibos: lo hace Stripe
+    - Nosotros solo escuchamos eventos y prendemos o pausamos el tenant
+  </Col>
+  <Col title="Clínica → paciente · Connect">
+    - Cada clínica es una **cuenta conectada**
+    - El dinero llega a la clínica, no a Dentisync
+    - Stripe hace la verificación y los depósitos
+    - No custodiamos dinero de terceros
+  </Col>
+</Compare>
+
+<Callout>Decisión de diseño, no técnica: *el consultorio sabe que su dinero es suyo*.</Callout>
+
+<Notes>
+- Billing nos quita todo lo aburrido.
+- Connect: más simple regulatoriamente y, sobre todo, genera confianza.
+- Transición: "Ahora, el paciente no paga siempre igual. Y en México, menos."
+</Notes>

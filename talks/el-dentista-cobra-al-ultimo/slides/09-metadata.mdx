@@ -1,0 +1,27 @@
+---
+attrs:
+  data-stage: read
+class: metadata
+---
+
+<Eyebrow>04 · Bajo el cofre</Eyebrow>
+
+## La metadata es tu conciliación
+
+<Terminal path="checkout.session.create">
+  ```json
+  "metadata": {
+    "tenantId":        "clinica-42",
+    "patientId":       "pac-1187",
+    "treatmentPlanId": "plan-ortodoncia-09",
+    "appointmentId":   "cita-2026-12-03-1030"
+  }
+  ```
+</Terminal>
+
+<Callout>Cuando el pago se confirma, ya sabemos a qué paciente, plan y cita pertenece. *Nadie concilia a mano.*</Callout>
+
+<Notes>
+- El abono se aplica solo y el saldo del plan se recalcula.
+- Los IDs de la slide son de ejemplo.
+</Notes>

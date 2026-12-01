@@ -46,6 +46,6 @@ export const decks: Deck[] = (manifest.decks as unknown as Omit<Deck, 'path' | '
 
 export const categories = manifest.categories.map((c) => ({ ...c, decks: decks.filter((d) => d.category === c.id) }));
 
-/** The newest dated talk; falls back to the first deck. */
+/** The newest deck by its shown date (event date, else last update); falls back to the first deck. */
 export const latest: Deck | undefined =
-  [...decks].filter((d) => d.date).sort((a, b) => b.date!.localeCompare(a.date!))[0] ?? decks[0];
+  [...decks].filter((d) => d.when.iso).sort((a, b) => b.when.iso!.localeCompare(a.when.iso!))[0] ?? decks[0];

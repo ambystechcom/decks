@@ -1,0 +1,6 @@
+---
+// The opening slide: title-slide chrome, text held to the left. The right half belongs to the
+// particle stage, which draws a tooth and turns it into a coin.
+export const sectionClass = 'title-slide cover-slide';
+---
+<slot />

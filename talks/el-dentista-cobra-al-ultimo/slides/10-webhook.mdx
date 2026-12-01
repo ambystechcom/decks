@@ -1,0 +1,40 @@
+---
+attrs:
+  data-stage: pulse
+class: diagram webhook
+---
+
+<Eyebrow>04 · Bajo el cofre</Eyebrow>
+
+## El redirect miente, el webhook manda
+
+```mermaid
+%%{init: {"sequence": {"mirrorActors": false, "actorMargin": 64, "messageMargin": 26, "boxMargin": 6, "noteMargin": 6, "width": 150, "actorFontSize": 17, "messageFontSize": 16, "noteFontSize": 15, "activationWidth": 12}, "themeVariables": {"actorBkg": "#1A2030", "actorBorder": "#9932CC", "actorTextColor": "#E8EAF0", "actorLineColor": "#3A4155", "signalColor": "#00CCFF", "signalTextColor": "#E8EAF0", "sequenceNumberColor": "#0A0D14", "noteBkgColor": "#2A0A24", "noteBorderColor": "#EE1199", "noteTextColor": "#E8EAF0", "activationBkgColor": "#00CCFF33", "activationBorderColor": "#00CCFF", "labelBoxBkgColor": "#11151F", "labelBoxBorderColor": "#00CCFF", "labelTextColor": "#00CCFF", "loopTextColor": "#9AA0B0"}}}%%
+sequenceDiagram
+    autonumber
+    actor R as Recepción
+    participant API as Dentisync API
+    participant S as Stripe
+    actor P as Paciente
+    participant DB@{ "type": "database" } as Cosmos DB
+    R->>API: Cobrar saldo del plan
+    API->>S: Checkout Session + metadata
+    API->>P: Link por WhatsApp
+    P->>S: Paga con tarjeta, OXXO o SPEI
+    S--xP: redirect a success_url
+    Note over P: Cerró la pestaña. El redirect nunca llegó.
+    rect rgba(0, 204, 255, 0.08)
+    S-)+API: payment_intent.succeeded (firmado)
+    API-->>S: 200 OK, de inmediato
+    API->>-DB: ¿event.id nuevo? → aplicar abono
+    end
+```
+
+<Callout>El pago se confirma **cuando Stripe lo dice**, no cuando el paciente regresa a la página.</Callout>
+
+<Notes>
+- Verificamos la firma, guardamos event.id (idempotencia), respondemos 200 rápido, procesamos en segundo plano.
+- Paso 5 en rojo: el redirect se pierde (el paciente cerró la pestaña). Si confías en él, el abono nunca se aplica.
+- La franja cian es lo único que cuenta: el evento firmado, el 200 inmediato y el abono idempotente.
+- Endpoints separados para eventos de plataforma y de cuentas conectadas.
+</Notes>

@@ -1,0 +1,5 @@
+---
+// The closing slide: title-slide chrome, text on the left, the particle chain link on the right.
+export const sectionClass = 'title-slide cover-slide closing-slide';
+---
+<slot />

@@ -1,0 +1,50 @@
+---
+attrs:
+  data-stage: streams-dim
+class: diagram
+---
+
+<Eyebrow>02 · Dos flujos de dinero</Eyebrow>
+
+## Dos relaciones, un Stripe
+
+```mermaid
+%%{init: {"themeVariables": {"fontSize": "17px"}, "flowchart": {"curve": "basis", "nodeSpacing": 40, "rankSpacing": 54, "padding": 16, "wrappingWidth": 320, "subGraphTitleMargin": {"top": 10, "bottom": 12}}}}%%
+flowchart TB
+    subgraph Billing["FLUJO 1 · STRIPE BILLING — la clínica nos paga a nosotros"]
+        direction LR
+        C["fa:fa-tooth Clínica"] e1@==>|"suscripción mensual"| D["fa:fa-layer-group Dentisync"]
+    end
+    subgraph Connect["FLUJO 2 · STRIPE CONNECT — el paciente le paga a la clínica"]
+        direction LR
+        P["fa:fa-user Paciente"] e2@==>|"Link · Terminal<br/>OXXO · SPEI"| A["fa:fa-building-columns Cuenta conectada de la clínica"]
+        A e3@==>|"depósito"| B["fa:fa-piggy-bank Banco de la clínica"]
+    end
+    Billing e4@-.->|"Dentisync orquesta el cobro, no toca el dinero"| Connect
+
+    e1@{ animation: slow }
+    e2@{ animation: fast }
+    e3@{ animation: fast }
+
+    classDef clinic fill:#2A0A24,stroke:#EE1199,stroke-width:2px,color:#E8EAF0
+    classDef platform fill:#1A1530,stroke:#9932CC,stroke-width:2px,color:#E8EAF0
+    classDef person fill:#1A2030,stroke:#E8EAF0,stroke-width:1.5px,color:#E8EAF0
+    classDef money fill:#06222E,stroke:#00CCFF,stroke-width:2px,color:#E8EAF0
+    class C clinic
+    class D platform
+    class P person
+    class A,B money
+    style Billing fill:#3C69E712,stroke:#3C69E7,stroke-width:1px,stroke-dasharray:4 4,color:#9AA0B0
+    style Connect fill:#00CCFF0D,stroke:#00CCFF,stroke-width:1px,stroke-dasharray:4 4,color:#9AA0B0
+    linkStyle 0 stroke:#3C69E7,stroke-width:3px
+    linkStyle 1,2 stroke:#00CCFF,stroke-width:3px
+    linkStyle 3 stroke:#EE1199,stroke-width:2px
+```
+
+<Callout>Para la clínica somos su **proveedor** y somos su **plataforma**.</Callout>
+
+<Notes>
+- Mismo Stripe, dos flujos que no se mezclan. Las partículas de fondo son eso: dos corrientes, nunca se cruzan.
+- Arriba lo que la clínica nos paga; abajo lo que el paciente le paga a la clínica.
+- Señala la línea punteada fucsia entre los dos: Dentisync orquesta, pero el dinero del paciente nunca pasa por nosotros.
+</Notes>

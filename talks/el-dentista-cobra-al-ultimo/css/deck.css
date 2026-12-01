@@ -1,0 +1,687 @@
+/* Font Awesome (solid + brands), vendored in assets/ — no CDN, the deck must open offline. */
+@import url('../assets/vendor/fontawesome/css/fontawesome.min.css');
+@import url('../assets/vendor/fontawesome/css/solid.min.css');
+@import url('../assets/vendor/fontawesome/css/brands.min.css');
+
+/* This deck's own CSS. Loaded last, so it wins.
+ *
+ * Theme variables (the brand theme lives in the Axo package; override it here):
+ *   --amby-fuchsia --amby-orchid --amby-blue --amby-cyan
+ *   --amby-bg --amby-bg-2 --amby-bg-3 --amby-fg --amby-fg-dim --amby-warn --amby-ok
+ *   --font-display --font-body --font-mono
+ *
+ * ============================================================================
+ * EL DENTISTA SIEMPRE COBRA AL ÚLTIMO — Stripe Meetup
+ *
+ * Rules this file follows (the same system as the mty-techweek-26 deck, re-pointed at this talk):
+ *   1. One left edge. Headline and content share it on every slide.
+ *   2. Colour is information.
+ *        fuchsia   the clinic and the people in it (the doctor, reception, the patient)
+ *        cyan      money that arrives: Stripe, Connect, a confirmed payment
+ *        orchid    Dentisync, the platform; blue is its Billing relationship
+ *        muted red the "luego": the notebook, debts, the cold reminder. Always paired with
+ *                  a "—" or a word, so colour is never the only signal.
+ *   3. The particle stage (assets/js/stage.js) is the one bold element: tooth → coin on the
+ *      cover, the notebook's debts, two flows of money, the webhook pulse, the chain link.
+ *   4. Motion shows a mechanism: the notebook is written, the messages arrive, the diagram is
+ *      told in reading order. Everything fires inside `section.present` only, so the resting
+ *      state is the finished slide — which is what the PDF and reduced motion get.
+ * ============================================================================ */
+
+:root {
+  --amby-plum-wash: rgba(28, 0, 41, 0.62);
+  --amby-line:      rgba(232, 234, 240, 0.10);
+  --amby-line-soft: rgba(232, 234, 240, 0.06);
+  --amby-cyan-line: rgba(0, 204, 255, 0.28);
+
+  --bad:     #C9606E;
+  --bad-dim: rgba(201, 96, 110, 0.55);
+
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ---------- 1. The stage and one left edge ---------- */
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+
+.reveal .slides section { text-align: left; }
+.reveal h2 {
+  font-size: 1.85em;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  max-width: 28ch;
+  margin-bottom: 0.5em;
+}
+.reveal h4 { font-family: var(--font-display); font-weight: 600; color: var(--amby-fg); }
+.reveal p, .reveal li { line-height: 1.4; }
+.reveal section > p { font-size: 0.8em; max-width: 60ch; color: var(--amby-fg-dim); }
+.reveal em { font-style: normal; color: var(--amby-fuchsia); }
+.reveal strong { color: var(--amby-fg); }
+.reveal i.fa-solid, .reveal i.fa-brands, .reveal i.fa { font-style: normal; }
+
+/* ---------- 2. The eyebrow: the number is the pointer, the label is quiet ---------- */
+.module-number {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.56em;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--amby-fuchsia);
+  margin-bottom: 0.9em;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}
+.module-number .n {
+  color: var(--amby-fuchsia);
+  font-variant-numeric: tabular-nums;
+  padding: 0.1em 0.5em;
+  border: 1px solid rgba(238, 17, 153, 0.45);
+  border-radius: 99px;
+  font-size: 0.9em;
+}
+.module-number .l { color: var(--amby-fg-dim); }
+
+/* ---------- 3. Built-ins, restyled ---------- */
+
+/* .compare — a contrast: two panels */
+.compare { gap: 1.2em; margin-top: 0.3em; }
+.compare .col {
+  background: var(--amby-plum-wash);
+  border-top: 2px solid var(--amby-fuchsia);
+  border-radius: 0 0 10px 10px;
+  padding: 0.75em 0.95em 0.6em;
+  font-size: 0.7em;
+  backdrop-filter: blur(6px);
+}
+.compare .col:last-child { border-top-color: var(--amby-cyan); }
+.compare .col h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95em;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--amby-fg-dim);
+  margin-bottom: 0.6em;
+}
+.compare .col:last-child h4 { color: var(--amby-fg); }
+.compare .col li { margin-bottom: 0.4em; }
+.compare .col p { margin: 0 0 0.5em; }
+
+/* .two-col — quiet columns, a rule not a box */
+.two-col { gap: 2.4em; margin-top: 0.9em; }
+.two-col .col { border-top: 1px solid var(--amby-line); padding-top: 0.5em; }
+.two-col .col h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.8em;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-bottom: 0.35em;
+  color: var(--amby-cyan);
+}
+.two-col .col p, .two-col .col li { font-size: 0.72em; color: var(--amby-fg-dim); }
+
+/* .callout — the takeaway: the fuchsia bar is the pointer */
+.callout {
+  margin-top: 0.9em;
+  padding: 0.55em 0.95em;
+  background: var(--amby-plum-wash);
+  border-left: 3px solid var(--amby-fuchsia);
+  border-image: none;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.64em;
+  line-height: 1.4;
+  max-width: 80ch;
+  backdrop-filter: blur(6px);
+  position: relative;
+  overflow: hidden;
+}
+/* a light passes across the takeaway once it has landed */
+.callout::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.08) 50%, transparent 70%);
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+/* .flow — a real sequence. Each step's rule draws in order. */
+.flow { margin-top: 0.7em; gap: 1.4em; }
+.flow .step {
+  background: transparent;
+  border-top: 0;
+  padding: 0.6em 0 0.2em;
+  position: relative;
+  --rule: var(--amby-fuchsia);
+}
+.flow .step::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 2px;
+  background: var(--rule);
+  box-shadow: 0 0 12px var(--rule);
+  transform-origin: left center;
+}
+.flow .step + .step { margin-left: 0; }
+.flow .step::after { content: none; }
+.flow .step:last-child { --rule: var(--amby-cyan); }
+.flow .step .n {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.5em;
+  letter-spacing: 0;
+  color: var(--rule);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0.35em;
+}
+.flow .step h4 { font-family: var(--font-display); font-size: 0.8em; margin-bottom: 0.3em; }
+.flow .step p { font-size: 0.6em; line-height: 1.42; }
+
+/* .matrix — the last column carries the brand rule */
+.reveal .matrix table { font-size: 0.62em; }
+.reveal .matrix thead th {
+  background: transparent;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.9em;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--amby-fg-dim);
+  border-bottom: 1px solid var(--amby-line);
+}
+.reveal .matrix th:last-child { border-top: 0; border-image: none; position: relative; }
+.reveal .matrix td:first-child { font-weight: 500; font-family: var(--font-display); }
+.reveal .matrix td { border-bottom: 1px solid var(--amby-line-soft); padding-top: 0.6em; padding-bottom: 0.6em; }
+.reveal .matrix tbody tr:hover { background: inherit; }
+
+/* .terminal — the frame */
+.terminal {
+  max-width: 100%;
+  margin: 0.6em 0 0;
+  background: rgba(17, 21, 31, 0.88);
+  border: 1px solid var(--amby-line);
+  border-radius: 10px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 204, 255, 0.06);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+.terminal .bar { background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid var(--amby-line-soft); }
+.terminal .bar span { letter-spacing: 0; font-family: var(--font-mono); }
+
+/* code blocks, anywhere */
+.reveal pre {
+  box-shadow: none;
+  width: 100%;
+  margin: 0.4em 0 0;
+  font-size: 0.5em;
+}
+.reveal pre code {
+  background: var(--amby-plum-wash);
+  border: 1px solid var(--amby-cyan-line);
+  border-radius: 8px;
+  padding: 0.9em 1.2em;
+  max-height: none;
+  line-height: 1.55;
+}
+.terminal pre { margin: 0; }
+.terminal pre code { background: transparent; border: 0; border-radius: 0; padding: 1.1em 1.4em; }
+
+/* tags: outlined pills */
+.reveal .tag {
+  border: 1px solid currentColor;
+  background: transparent;
+  border-radius: 99px;
+  padding: 0.25em 0.8em;
+  font-family: var(--font-mono);
+  font-size: 0.42em;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-right: 0.35em;
+}
+
+/* .phases — used for the lessons, restyled below */
+.phases .p { background: var(--amby-plum-wash); border-radius: 0 0 8px 8px; backdrop-filter: blur(6px); }
+
+/* anything laid out in a grid wraps instead of spilling out of its box */
+.two-col .col, .compare .col { min-width: 0; overflow-wrap: anywhere; }
+
+/* ---------- 4. Chrome ---------- */
+.amby-footer { font-family: var(--font-body); font-size: 12px; letter-spacing: 0.02em; text-transform: none; z-index: 3; }
+.reveal .slide-number a { border-bottom: none; }
+.reveal .progress { height: 3px; }
+.reveal .progress span { background: linear-gradient(90deg, var(--amby-fuchsia), var(--amby-cyan)); box-shadow: 0 0 10px rgba(0, 204, 255, 0.6); }
+.reveal .controls { opacity: 0.35; transition: opacity 0.2s; }
+.reveal .controls:hover { opacity: 1; }
+
+/* The cover and the close carry no footer. Reveal copies a slide's data-state onto the viewport. */
+.reveal-viewport.cover .amby-footer { display: none; }
+
+/* ---------- 5. Cover and close: text on the left, the stage draws on the right ---------- */
+section.title-slide { position: relative; }
+section.title-slide > * { position: relative; z-index: 1; }
+section.cover-slide > * { max-width: 640px; }
+section.title-slide h1 {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: var(--amby-fg);
+  font-size: 3em;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  max-width: 12ch;
+  margin-bottom: 0.32em;
+}
+section.title-slide h1 em { color: var(--amby-fuchsia); }
+section.closing-slide h1 em { color: var(--amby-cyan); }
+section.title-slide .subtitle {
+  font-size: 0.82em;
+  max-width: 30ch;
+  line-height: 1.4;
+  margin-bottom: 1.3em;
+  color: var(--amby-fg-dim);
+}
+section.title-slide .meta {
+  font-family: var(--font-body);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.5em;
+  gap: 2.2em;
+  border-top: 1px solid var(--amby-line);
+  padding-top: 1em;
+}
+section.title-slide .meta span { text-transform: none; letter-spacing: 0.04em; color: var(--amby-fg-dim); }
+section.title-slide .meta span strong {
+  font-family: var(--font-body);
+  font-weight: 600;
+  white-space: nowrap;
+  font-size: 1.3em;
+  letter-spacing: 0;
+  margin-top: 0.25em;
+  color: var(--amby-fg);
+}
+/* the close: the contact is what they copy, so it is mono and cyan */
+.reveal section.closing-slide .meta { flex-direction: column; gap: 0.8em; }
+.reveal section.closing-slide .meta span strong { font-family: var(--font-mono); font-weight: 400; color: var(--amby-cyan); }
+.reveal section.closing-slide .meta span:first-child strong::before {
+  font-family: 'Font Awesome 7 Free'; font-weight: 900; content: '\f0e0'; margin-right: 0.6em; color: var(--amby-fuchsia);
+}
+.reveal section.closing-slide .meta span:last-child strong::before {
+  font-family: 'Font Awesome 7 Free'; font-weight: 900; content: '\f0ac'; margin-right: 0.6em; color: var(--amby-fuchsia);
+}
+
+/* ============================================================================
+   PER-SLIDE
+   ============================================================================ */
+
+/* 02 · the symptom: a real notebook page next to a real chat */
+.symptom .compare { gap: 2em; align-items: start; }
+.symptom .compare .col:first-child {
+  /* paper: cream, blue rules, the red margin line */
+  --rule-h: 2.05em;
+  background:
+    linear-gradient(90deg, transparent 2.6em, rgba(201, 96, 110, 0.75) 2.6em, rgba(201, 96, 110, 0.75) calc(2.6em + 2px), transparent calc(2.6em + 2px)),
+    repeating-linear-gradient(180deg, transparent 0, transparent calc(var(--rule-h) - 1px), rgba(60, 105, 231, 0.32) calc(var(--rule-h) - 1px), rgba(60, 105, 231, 0.32) var(--rule-h)),
+    #F3ECD9;
+  background-position: 0 0, 0 0.55em, 0 0;
+  color: #2B2A3A;
+  border-top: 0;
+  border-radius: 3px;
+  padding: 0.55em 1em 0.9em 3.3em;
+  transform: rotate(-1.6deg);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55), 0 2px 0 rgba(0, 0, 0, 0.2);
+  backdrop-filter: none;
+  font-size: 0.74em;
+}
+.symptom .compare .col:first-child h4 { color: #6B6577; font-size: 0.8em; margin: 0 0 0.25em; line-height: var(--rule-h); }
+.symptom .compare .col:first-child ul { list-style: none; margin: 0; padding: 0; }
+.symptom .compare .col:first-child li {
+  margin: 0;
+  line-height: var(--rule-h);
+  font-family: 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', var(--font-body);
+  font-size: 0.95em;
+  white-space: nowrap;
+}
+.symptom .compare .col:first-child em { color: #B0303F; font-weight: 700; }
+
+/* the chat: incoming bubbles, the last one still "typing…" its excuse */
+.symptom .compare .col:last-child {
+  background: rgba(11, 20, 26, 0.82);
+  border-top: 0;
+  border-radius: 14px;
+  padding: 0.6em 0.9em 0.8em;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+}
+.symptom .compare .col:last-child h4 {
+  display: flex; align-items: center; gap: 0.5em;
+  border-bottom: 1px solid var(--amby-line-soft);
+  padding-bottom: 0.5em;
+  margin-bottom: 0.7em;
+}
+.symptom .compare .col:last-child h4::before {
+  font-family: 'Font Awesome 7 Brands'; font-weight: 400; content: '\f232'; color: #25D366; font-size: 1.1em;
+}
+.symptom .compare .col:last-child ul { list-style: none; margin: 0; padding: 0; }
+.symptom .compare .col:last-child li {
+  position: relative;
+  width: fit-content;
+  max-width: 92%;
+  background: #202C33;
+  border-radius: 0 12px 12px 12px;
+  padding: 0.45em 3.4em 0.45em 0.8em;
+  margin: 0 0 0.55em;
+  font-size: 0.92em;
+  color: #E9EDEF;
+}
+.symptom .compare .col:last-child li::after {
+  content: '22:47';
+  position: absolute;
+  right: 0.8em;
+  bottom: 0.35em;
+  font-size: 0.62em;
+  color: #8696A0;
+}
+.symptom .compare .col:last-child li:nth-child(2)::after { content: '23:12'; }
+.symptom .compare .col:last-child li:nth-child(3)::after { content: '08:03'; }
+.symptom .callout { margin-top: 1.4em; }
+
+/* 03 · the problem: three chores in red, the human one in fuchsia */
+.problem .flow .step { --rule: var(--bad-dim); }
+.problem .flow .step:last-child { --rule: var(--amby-fuchsia); }
+.problem .flow .step:last-child h4 { color: var(--amby-fuchsia); }
+
+/* 04 · 10 · Mermaid diagrams ------------------------------------------------ */
+.reveal .mermaid-diagram { margin: 0.3em 0 0; justify-content: flex-start; }
+.reveal .mermaid-diagram svg { max-height: 400px; width: auto; max-width: 100%; }
+.reveal .webhook .mermaid-diagram svg { max-height: 410px; }
+
+/* flowchart: rounded nodes that glow in their role's colour */
+.mermaid-diagram .node rect,
+.mermaid-diagram .node polygon,
+.mermaid-diagram .node path { rx: 12px; ry: 12px; }
+.mermaid-diagram .node.clinic   rect { filter: drop-shadow(0 0 10px rgba(238, 17, 153, 0.45)); }
+.mermaid-diagram .node.platform rect { filter: drop-shadow(0 0 10px rgba(153, 50, 204, 0.5)); }
+.mermaid-diagram .node.money    rect { filter: drop-shadow(0 0 10px rgba(0, 204, 255, 0.4)); }
+.mermaid-diagram .node.clinic   .fa { color: var(--amby-fuchsia); }
+.mermaid-diagram .node.platform .fa { color: #B365D9; }
+.mermaid-diagram .node.money    .fa { color: var(--amby-cyan); }
+.mermaid-diagram .cluster rect { rx: 14px; ry: 14px; }
+/* sizes come from the %%{init}%% block, so Mermaid measures what it draws; CSS only recolours */
+.mermaid-diagram .cluster-label .nodeLabel,
+.mermaid-diagram .cluster-label span { color: var(--amby-fg-dim) !important; }
+.mermaid-diagram .edgeLabel,
+.mermaid-diagram .edgeLabel p,
+.mermaid-diagram .edgeLabel .labelBkg,
+.mermaid-diagram .edgeLabel rect {
+  background-color: rgba(10, 13, 20, 0.92) !important;
+  fill: rgba(10, 13, 20, 0.92) !important;
+  color: var(--amby-fg-dim) !important;
+}
+
+/* sequence: actors by role, the confirmed-payment band glows */
+.mermaid-diagram rect.actor { rx: 10px; ry: 10px; stroke-width: 1.5px; }
+.mermaid-diagram rect.actor[name="R"], .mermaid-diagram rect.actor[name="P"] { stroke: var(--amby-fuchsia) !important; }
+.mermaid-diagram rect.actor[name="S"] { stroke: var(--amby-cyan) !important; filter: drop-shadow(0 0 8px rgba(0, 204, 255, 0.45)); }
+.mermaid-diagram rect.actor[name="API"], .mermaid-diagram rect.actor[name="DB"] { stroke: var(--amby-orchid) !important; }
+.mermaid-diagram text.actor, .mermaid-diagram text.actor tspan { font-family: var(--font-display) !important; font-weight: 600; }
+.mermaid-diagram .actor-line { stroke-dasharray: 2 6; stroke-linecap: round; }
+.mermaid-diagram .messageText { font-family: var(--font-body) !important; fill: var(--amby-fg) !important; }
+.mermaid-diagram .messageLine0 { stroke-width: 2px !important; }
+.mermaid-diagram .messageLine1 { stroke: var(--amby-fg-dim) !important; stroke-width: 1.5px !important; }
+.mermaid-diagram rect.rect { stroke: var(--amby-cyan-line); stroke-width: 1px; rx: 10px; ry: 10px; }
+.mermaid-diagram rect.note { rx: 8px; ry: 8px; }
+.mermaid-diagram .noteText, .mermaid-diagram .noteText tspan { font-family: var(--font-body) !important; font-style: italic; }
+.mermaid-diagram .sequenceNumber { font-family: var(--font-display) !important; font-weight: 700; }
+.mermaid-diagram .mm-packet { fill: #fff; opacity: 0; filter: drop-shadow(0 0 6px var(--amby-cyan)) drop-shadow(0 0 12px var(--amby-cyan)); }
+.mermaid-diagram .mm-packet.mm-reply { filter: drop-shadow(0 0 6px var(--amby-fg-dim)); }
+.mermaid-diagram .mm-packet.mm-lost { fill: var(--bad); filter: drop-shadow(0 0 6px var(--bad)); }
+/* the redirect that never arrives: red, and the cross at its end */
+.mermaid-diagram .mm-lost-line { stroke: var(--bad) !important; }
+.mermaid-diagram [id$="crosshead"] path { stroke: var(--bad) !important; fill: none; }
+/* people are stick figures in their colour; the database keeps the platform's orchid */
+.mermaid-diagram .actor-man line, .mermaid-diagram .actor-man circle { stroke: var(--amby-fuchsia) !important; stroke-width: 2px; }
+.mermaid-diagram .actor-man circle { fill: rgba(238, 17, 153, 0.12) !important; }
+.mermaid-diagram rect[class^="activation"] { rx: 3px; ry: 3px; filter: drop-shadow(0 0 6px rgba(0, 204, 255, 0.6)); }
+.webhook .callout { margin-top: 0.4em; }
+
+/* 05 · provider and platform: Billing is the platform's (blue), Connect the clinic's money (cyan) */
+.roles .compare .col:first-child { border-top-color: var(--amby-blue); }
+.roles .compare .col h4::before { font-family: 'Font Awesome 7 Free'; font-weight: 900; margin-right: 0.55em; }
+.roles .compare .col:first-child h4::before { content: '\f1ea'; color: var(--amby-blue); } /* newspaper: subscription */
+.roles .compare .col:last-child h4::before { content: '\f5c9'; color: var(--amby-cyan); }  /* tooth: the clinic's money */
+.roles .compare .col:first-child h4 { color: var(--amby-fg); }
+
+/* 06 · methods: an icon for each moment */
+.methods .matrix td:first-child i { display: inline-block; width: 1.6em; color: var(--amby-fuchsia); }
+.methods .matrix td:first-child i.fa-whatsapp { color: #25D366; }
+.methods .matrix td:nth-child(2) { font-family: var(--font-mono); color: var(--amby-cyan); font-size: 0.95em; }
+.methods .matrix td:last-child { color: var(--amby-fg-dim); }
+
+/* 07 · 'cobranza fría' vs Dentisync: bad first, good second */
+.versus .compare .col:first-child { border-top-color: var(--bad-dim); }
+.versus .compare .col:first-child h4 { color: var(--bad); }
+.versus .compare .col:first-child h4::before { content: '— '; }
+.versus .compare .col:last-child h4::before { content: '✓ '; color: var(--amby-cyan); }
+.versus .compare .col:first-child li { color: var(--amby-fg-dim); }
+.chat .callout::before { font-family: 'Font Awesome 7 Free'; font-weight: 900; content: '\f04b'; color: var(--amby-cyan); margin-right: 0.7em; font-size: 0.85em; }
+
+/* 08 · tenancy: one layer decides the account */
+.tenancy .two-col .col:last-child h4 { color: var(--amby-fuchsia); }
+.tenancy .two-col .col li strong { color: var(--amby-fg); }
+.tenancy .two-col pre { font-size: 0.62em; }
+.tenancy .callout code { color: var(--amby-cyan); }
+
+/* 09 · metadata: keys quiet, values in cyan, the beam reads them */
+.metadata .terminal { max-width: 860px; }
+.metadata .terminal pre { font-size: 0.72em; }
+.metadata .terminal .hljs-attr { color: var(--amby-fg-dim); }
+.metadata .terminal .hljs-string { color: var(--amby-cyan); }
+.metadata .terminal .hljs-punctuation { color: var(--amby-fg-dim); }
+
+/* 11 · async states: each state has its own colour and a status dot; "pending" breathes */
+.states .flow .step:nth-child(1) { --rule: var(--amby-orchid); }
+.states .flow .step:nth-child(2) { --rule: var(--amby-warn); }
+.states .flow .step:nth-child(3) { --rule: var(--amby-ok); }
+.states .flow .step:nth-child(4) { --rule: var(--bad-dim); opacity: 0.8; }
+.states .flow .step:nth-child(4)::before { background: repeating-linear-gradient(90deg, var(--bad-dim) 0 8px, transparent 8px 14px); box-shadow: none; }
+.states .flow .step .n { display: flex; align-items: center; gap: 0.6em; }
+.states .flow .step .n::before {
+  content: "";
+  width: 0.75em; height: 0.75em;
+  border-radius: 50%;
+  background: var(--rule);
+  box-shadow: 0 0 10px var(--rule);
+}
+.states .flow .step code { color: var(--amby-ok); font-size: 0.9em; }
+
+/* 12 · lessons: six cards, 3 × 2, numbered */
+.lessons .phases { grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: lesson; }
+.lessons .phases .p { padding: 14px 18px 16px; counter-increment: lesson; border-top-width: 2px; }
+.lessons .phases .p .cmd {
+  font-family: var(--font-display);
+  font-size: 0.6em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.35em;
+}
+.lessons .phases .p .cmd::before {
+  content: counter(lesson, decimal-leading-zero);
+  display: block;
+  font-size: 0.75em;
+  font-weight: 500;
+  color: var(--amby-fg-dim);
+  margin-bottom: 0.25em;
+}
+.lessons .phases .p .io { font-family: var(--font-body); font-size: 0.48em; line-height: 1.45; }
+.lessons .phases .p .io code { color: var(--amby-cyan); }
+.lessons .callout { font-size: 0.7em; }
+
+/* 13 · the agent: cyan steps, except the one a person takes */
+.agent .flow .step { --rule: var(--amby-cyan); }
+.agent .flow .step:nth-child(3) { --rule: var(--amby-fuchsia); }
+.agent .flow .step:nth-child(3) h4::after { font-family: 'Font Awesome 7 Free'; font-weight: 900; content: '\f007'; margin-left: 0.5em; font-size: 0.8em; color: var(--amby-fuchsia); }
+.agent .flow .step h4::before { font-family: 'Font Awesome 7 Free'; font-weight: 900; margin-right: 0.45em; font-size: 0.8em; color: var(--rule); }
+.agent .flow .step:nth-child(1) h4::before { content: '\f002'; }
+.agent .flow .step:nth-child(2) h4::before { content: '\f303'; }
+.agent .flow .step:nth-child(3) h4::before { content: '\f00c'; }
+.agent .flow .step:nth-child(4) h4::before { content: '\f086'; }
+
+/* ============================================================================
+   MOTION — one rule: show the mechanism when the slide arrives.
+   Everything below only fires inside `section.present`, so the resting state (no class)
+   is always the finished drawing. Off under reduced motion and in the PDF.
+   ============================================================================ */
+@keyframes amby-in    { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes amby-fade  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes amby-grow  { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes amby-rise  { from { opacity: 0; transform: translateY(0.35em); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes amby-pop   { 0% { opacity: 0; transform: scale(0.8) translateY(6px); } 70% { opacity: 1; transform: scale(1.03); } 100% { opacity: 1; transform: none; } }
+@keyframes amby-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes amby-scan  { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes amby-shine { to { transform: translateX(100%); } }
+@keyframes amby-breathe { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.7); } }
+@keyframes paper-in { from { opacity: 0; transform: rotate(-6deg) translate(-30px, 20px); } to { opacity: 1; transform: rotate(-1.6deg); } }
+@keyframes amby-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(-3%, 2%, 0) scale(1.06); }
+}
+@keyframes mm-draw    { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes mm-packet-lost {
+  0%   { opacity: 0; transform: translateX(0); }
+  12%  { opacity: 1; }
+  70%  { opacity: 1; transform: translateX(var(--dx)) scale(1); }
+  100% { opacity: 0; transform: translateX(var(--dx)) scale(2.4); }
+}
+@keyframes mm-packet {
+  0%   { opacity: 0; transform: translateX(0); }
+  12%  { opacity: 1; }
+  88%  { opacity: 1; transform: translateX(var(--dx)); }
+  100% { opacity: 0; transform: translateX(var(--dx)); }
+}
+
+/* ambient: the brand glow behind every slide drifts, slowly enough to be felt, not seen */
+.reveal-viewport::before { animation: amby-drift 48s ease-in-out infinite alternate; will-change: transform; }
+
+/* the default choreography: eyebrow, headline, then the takeaway last */
+.reveal section.present > .module-number { animation: amby-fade 0.4s ease-out both; }
+.reveal section.present h2 { animation: amby-rise 0.55s var(--ease-out) 0.08s both; }
+.reveal section.present > .callout { animation: amby-in 0.5s ease-out 1.2s both; }
+.reveal section.present > .callout::after { animation: amby-shine 1.1s ease-in-out 1.8s both; }
+
+/* cover: the text settles while the stage draws the tooth */
+.reveal section.cover-slide.present h1 { animation: amby-rise 0.8s var(--ease-out) 0.2s both; }
+.reveal section.cover-slide.present .subtitle { animation: amby-fade 0.6s ease-out 0.7s both; }
+.reveal section.cover-slide.present .meta { animation: amby-in 0.6s ease-out 1s both; }
+
+/* 02: the notebook lands, its lines are written; then the messages arrive */
+.reveal section.symptom.present .compare .col:first-child { animation: paper-in 0.7s var(--ease-out) 0.2s both; }
+.reveal section.symptom.present .compare .col:first-child li { animation: amby-write 0.6s steps(18, end) both; }
+.reveal section.symptom.present .compare .col:first-child li:nth-child(1) { animation-delay: 0.8s; }
+.reveal section.symptom.present .compare .col:first-child li:nth-child(2) { animation-delay: 1.4s; }
+.reveal section.symptom.present .compare .col:first-child li:nth-child(3) { animation-delay: 2.0s; }
+.reveal section.symptom.present .compare .col:last-child { animation: amby-in 0.5s ease-out 2.5s both; }
+.reveal section.symptom.present .compare .col:last-child li { transform-origin: top left; animation: amby-pop 0.4s var(--ease-out) both; }
+.reveal section.symptom.present .compare .col:last-child li:nth-child(1) { animation-delay: 2.9s; }
+.reveal section.symptom.present .compare .col:last-child li:nth-child(2) { animation-delay: 3.5s; }
+.reveal section.symptom.present .compare .col:last-child li:nth-child(3) { animation-delay: 4.1s; }
+.reveal section.symptom.present > .callout { animation-delay: 4.8s; }
+.reveal section.symptom.present > .callout::after { animation-delay: 5.4s; }
+
+/* compare: the first (or old) version, then the second, then the takeaway */
+.reveal section.present .compare .col:nth-child(1),
+.reveal section.present .two-col .col:nth-child(1) { animation: amby-in 0.45s ease-out 0.3s both; }
+.reveal section.present .compare .col:nth-child(2),
+.reveal section.present .two-col .col:nth-child(2) { animation: amby-in 0.45s ease-out 1s both; }
+.reveal section.present .compare ~ .callout,
+.reveal section.present .two-col ~ .callout { animation: amby-in 0.5s ease-out 1.7s both; }
+.reveal section.present .compare ~ .callout::after,
+.reveal section.present .two-col ~ .callout::after { animation-delay: 2.3s; }
+.reveal section.present .compare .col li { animation: amby-in 0.35s ease-out both; }
+.reveal section.present:not(.symptom) .compare .col:nth-child(1) li:nth-child(1) { animation-delay: 0.55s; }
+.reveal section.present:not(.symptom) .compare .col:nth-child(1) li:nth-child(2) { animation-delay: 0.65s; }
+.reveal section.present:not(.symptom) .compare .col:nth-child(1) li:nth-child(3) { animation-delay: 0.75s; }
+.reveal section.present:not(.symptom) .compare .col:nth-child(1) li:nth-child(4) { animation-delay: 0.85s; }
+.reveal section.present:not(.symptom) .compare .col:nth-child(2) li:nth-child(1) { animation-delay: 1.25s; }
+.reveal section.present:not(.symptom) .compare .col:nth-child(2) li:nth-child(2) { animation-delay: 1.35s; }
+.reveal section.present:not(.symptom) .compare .col:nth-child(2) li:nth-child(3) { animation-delay: 1.45s; }
+.reveal section.present:not(.symptom) .compare .col:nth-child(2) li:nth-child(4) { animation-delay: 1.55s; }
+
+/* tenancy: the tags first, one by one */
+.reveal section.tenancy.present .tag { animation: amby-pop 0.35s var(--ease-out) both; }
+.reveal section.tenancy.present .tag:nth-of-type(1) { animation-delay: 0.25s; }
+.reveal section.tenancy.present .tag:nth-of-type(2) { animation-delay: 0.35s; }
+.reveal section.tenancy.present .tag:nth-of-type(3) { animation-delay: 0.45s; }
+.reveal section.tenancy.present .tag:nth-of-type(4) { animation-delay: 0.55s; }
+.reveal section.tenancy.present .tag:nth-of-type(5) { animation-delay: 0.65s; }
+
+/* flows: each step's rule draws, in order */
+.reveal section.present .flow .step { animation: amby-fade 0.4s ease-out both; }
+.reveal section.present .flow .step::before { animation: amby-grow 0.45s ease-out both; }
+.reveal section.present .flow .step:nth-child(1), .reveal section.present .flow .step:nth-child(1)::before { animation-delay: 0.5s; }
+.reveal section.present .flow .step:nth-child(2), .reveal section.present .flow .step:nth-child(2)::before { animation-delay: 0.95s; }
+.reveal section.present .flow .step:nth-child(3), .reveal section.present .flow .step:nth-child(3)::before { animation-delay: 1.4s; }
+.reveal section.present .flow .step:nth-child(4), .reveal section.present .flow .step:nth-child(4)::before { animation-delay: 1.85s; }
+.reveal section.present .flow ~ .callout { animation: amby-in 0.5s ease-out 2.4s both; }
+.reveal section.present .flow ~ .callout::after { animation-delay: 3s; }
+/* async: "pending" keeps breathing, because it is still waiting */
+.reveal section.states.present .flow .step:nth-child(2) .n::before { animation: amby-breathe 1.6s ease-in-out 1.5s infinite; }
+
+/* methods: the header draws, revealed rows slide in */
+.reveal section.present .matrix tbody tr:not(.fragment) { animation: amby-in 0.4s ease-out 0.4s both; }
+.reveal .matrix tr.fragment.visible { animation: amby-in 0.4s ease-out both; }
+
+/* metadata: the JSON is scanned top to bottom, the beam runs over it */
+.reveal section.metadata.present .terminal { animation: amby-in 0.5s ease-out 0.2s both; }
+.reveal section.metadata.present .terminal pre { animation: amby-scan 2.2s linear 0.6s both; }
+.reveal section.metadata.present > .callout { animation-delay: 2.9s; }
+.reveal section.metadata.present > .callout::after { animation-delay: 3.5s; }
+
+/* lessons: one card at a time */
+.reveal section.lessons.present .phases .p { animation: amby-in 0.4s ease-out both; }
+.reveal section.lessons.present .phases .p:nth-child(1) { animation-delay: 0.35s; }
+.reveal section.lessons.present .phases .p:nth-child(2) { animation-delay: 0.55s; }
+.reveal section.lessons.present .phases .p:nth-child(3) { animation-delay: 0.75s; }
+.reveal section.lessons.present .phases .p:nth-child(4) { animation-delay: 0.95s; }
+.reveal section.lessons.present .phases .p:nth-child(5) { animation-delay: 1.15s; }
+.reveal section.lessons.present .phases .p:nth-child(6) { animation-delay: 1.35s; }
+.reveal section.lessons.present > .callout { animation-delay: 1.9s; }
+.reveal section.lessons.present > .callout::after { animation-delay: 2.5s; }
+
+/* Mermaid: assets/js/diagrams.js gives each part its start time (--d) */
+.reveal section.present .mm-flow .cluster,
+.reveal section.present .mm-flow .edgePaths path,
+.reveal section.present .mm-flow .edgeLabel { animation: amby-fade 0.45s ease-out var(--d, 0s) both; }
+.reveal section.present .mm-flow .node { animation: amby-fade 0.4s ease-out var(--d, 0s) both; }
+.reveal section.present .mm-flow .node rect { transform-box: fill-box; transform-origin: center; animation: amby-pop 0.45s var(--ease-out) var(--d, 0s) both; }
+
+.reveal section.present .mm-seq .actor,
+.reveal section.present .mm-seq .actor-line { animation: amby-fade 0.4s ease-out var(--d, 0s) both; }
+.reveal section.present .mm-seq .messageLine0 { animation: mm-draw 0.5s ease-in-out var(--d, 0s) both; }
+.reveal section.present .mm-seq .messageLine1 { animation: amby-fade 0.3s ease-out calc(var(--d, 0s) + 0.35s) both; }
+.reveal section.present .mm-seq .messageText,
+.reveal section.present .mm-seq .sequenceNumber { animation: amby-fade 0.3s ease-out var(--d, 0s) both; }
+.reveal section.present .mm-seq .note,
+.reveal section.present .mm-seq .noteText,
+.reveal section.present .mm-seq rect.rect { animation: amby-fade 0.45s ease-out var(--d, 0s) both; }
+.reveal section.present .mm-packet { transform-box: view-box; animation: mm-packet 0.5s ease-in-out var(--d, 0s) both; }
+.reveal section.present .mm-packet.mm-lost { animation-name: mm-packet-lost; }
+.reveal section.present .mm-seq .actor-man,
+.reveal section.present .mm-seq rect[class^="activation"] { animation: amby-fade 0.4s ease-out var(--d, 0s) both; }
+.reveal section.present .mermaid-diagram ~ .callout { animation: amby-in 0.5s ease-out var(--diagram-done, 1.5s) both; }
+.reveal section.present .mermaid-diagram ~ .callout::after { animation-delay: calc(var(--diagram-done, 1.5s) + 0.6s); }
+
+/* close: the line, then the ways to reach us */
+.reveal section.closing-slide.present .meta span { animation: amby-in 0.5s ease-out both; }
+.reveal section.closing-slide.present .meta span:nth-child(1) { animation-delay: 1.2s; }
+.reveal section.closing-slide.present .meta span:nth-child(2) { animation-delay: 1.4s; }
+
+/* off for the PDF and for anyone who asked for less motion: show the finished drawing */
+body.exporting .reveal section *,
+body.exporting .reveal section *::before,
+body.exporting .reveal section *::after { animation: none !important; }
+body.exporting .reveal-viewport::before { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal section *, .reveal section *::before, .reveal section *::after,
+  .reveal-viewport::before { animation: none !important; }
+}

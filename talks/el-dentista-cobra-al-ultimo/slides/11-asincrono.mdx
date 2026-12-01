@@ -1,0 +1,21 @@
+---
+class: states
+---
+
+<Eyebrow>04 · Bajo el cofre</Eyebrow>
+
+## En México, lo asíncrono es la norma
+
+<Flow>
+  <Step title="Voucher generado">OXXO o referencia SPEI. El paciente aún no paga.</Step>
+  <Step title="Pendiente de pago">Estado visible en el plan de tratamiento.</Step>
+  <Step title="Pagado">Solo con `payment_intent.succeeded`.</Step>
+  <Step title="Vencido" optional>El voucher expira; se libera el cargo.</Step>
+</Flow>
+
+<Callout>Si diseñas solo para tarjeta, diseñas para la minoría.</Callout>
+
+<Notes>
+- Eventos post-venta: charge.refunded y charge.dispute.created revierten el abono y alertan a la clínica.
+- Transición: "De todo esto, me llevo seis lecciones."
+</Notes>

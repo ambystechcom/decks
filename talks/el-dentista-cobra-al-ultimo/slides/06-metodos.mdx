@@ -1,0 +1,22 @@
+---
+class: methods
+---
+
+<Eyebrow>03 · Métodos de pago</Eyebrow>
+
+## El paciente elige, la clínica ve todo
+
+<Matrix columns={['Método Stripe', 'Por qué']} legend="">
+  <Row label='<i class="fa-brands fa-whatsapp"></i>Confirma su cita por WhatsApp' cells={['Payment Link / Checkout', 'Anticipo en el mismo hilo']} />
+  <Row label='<i class="fa-solid fa-cash-register"></i>Está en recepción' cells={['Terminal', 'Ya sabe a qué tratamiento va']} reveal />
+  <Row label='<i class="fa-solid fa-store"></i>No tiene tarjeta' cells={['OXXO', 'Paga en la tienda de la esquina']} reveal />
+  <Row label='<i class="fa-solid fa-building-columns"></i>Tratamiento grande' cells={['SPEI', 'Referencia propia, se concilia sola']} reveal />
+</Matrix>
+
+<Callout>Si no soportas OXXO y SPEI, el consultorio regresa a la libreta.</Callout>
+
+<Notes>
+- Revela fila por fila.
+- Terminal: el cobro sale del expediente, no de una terminal aparte donde alguien teclea el monto.
+- OXXO y SPEI son México puro: mucha gente no paga con tarjeta.
+</Notes>
